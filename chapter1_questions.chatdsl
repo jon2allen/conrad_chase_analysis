@@ -1,0 +1,165 @@
+# Chapter 1 - Three Question Analysis Script
+# Uses Gemma4 and Qwen3 models to answer specific questions about data/part1/chapter1.txt
+# Saves all output to chance_proj directory
+
+# Configuration
+set model1 = "gemma4_llamacpp_1"
+set model2 = "qwen3_llamacpp_1"
+set judge_model = "mistral_1"
+set input_file = "data/part1/chapter1.txt"
+set output_dir = "chance_proj_questions"
+
+# Output file paths
+set model1_answers = "${output_dir}/gemma4_chapter1_answers.txt"
+set model2_answers = "${output_dir}/qwen3_chapter1_answers.txt"
+set comparison_report = "${output_dir}/comparison_report.txt"
+set final_scores = "${output_dir}/final_scores.txt"
+
+# Load the chapter content
+/filebank1 ${input_file}
+
+# ============================================
+# Define the three questions
+# ============================================
+set question1 = "How does the narrator's initial description of the new acquaintance, particularly his appearance and demeanor, reflect his background and personality as revealed later in the chapter?"
+set question2 = "Analyze the role of chance and coincidence in the story of young Powell securing his first officer's berth, and how does this theme contrast with the new acquaintance's earlier views on efficiency and responsibility?"
+set question3 = "In what ways does Marlow's reflection on the 'peace of the sea' and the unique nature of a sailor's life serve to underscore the transformative experience Powell undergoes in this chapter?"
+
+# ============================================
+# Model 1: Gemma4 - Answer the three questions
+# ============================================
+/model ${model1}
+/multiline
+Based on the following text from Chapter 1:
+---
+{filebank1}
+---
+
+Please answer the following three questions with detailed, well-reasoned responses:
+
+**Question 1:** ${question1}
+
+**Question 2:** ${question2}
+
+**Question 3:** ${question3}
+
+For each question, provide:
+- A clear, direct answer
+- Supporting evidence from the text (quotes or references)
+- Analysis connecting the evidence to your answer
+
+Number your responses 1, 2, 3 corresponding to the questions above.
+;; 
+/multiline
+/save ${model1_answers}
+/filebank2 ${model1_answers}
+
+# ============================================
+# Model 2: Qwen3 - Answer the three questions
+# ============================================
+/model ${model2}
+/multiline
+Based on the following text from Chapter 1:
+---
+{filebank1}
+---
+
+Please answer the following three questions with detailed, well-reasoned responses:
+
+**Question 1:** ${question1}
+
+**Question 2:** ${question2}
+
+**Question 3:** ${question3}
+
+For each question, provide:
+- A clear, direct answer
+- Supporting evidence from the text (quotes or references)
+- Analysis connecting the evidence to your answer
+
+Number your responses 1, 2, 3 corresponding to the questions above.
+;;
+/multiline
+/save ${model2_answers}
+/filebank3 ${model2_answers}
+
+# ============================================
+# Judge Model: Compare both sets of answers
+# ============================================
+/model ${judge_model}
+/multiline
+Evaluate and compare the two sets of answers to the three literary questions below.
+
+**The Three Questions:**
+1. ${question1}
+2. ${question2}
+3. ${question3}
+
+** Concerning text **
+
+{filebank1}
+
+** end text **
+
+---
+
+Model 1 (${model1}) Answers:
+{filebank2}
+
+---
+
+Model 2 (${model2}) Answers:
+{filebank3}
+
+---
+
+Evaluate each model's answers on:
+
+1. **Textual Accuracy** (0-10): Are answers grounded in the actual text?
+2. **Depth of Analysis** (0-10): Quality of literary interpretation and insight
+3. **Evidence Use** (0-10): Effectiveness of textual evidence citations
+4. **Clarity & Organization** (0-10): Structure, readability, logical flow
+5. **Completeness** (0-10): All three questions fully addressed
+
+For each category:
+- Analyze each model's performance on each of the three questions
+- Provide specific examples of strengths and weaknesses
+- Assign scores to each model
+- Identify which model performed better and why
+
+Then provide:
+- Question-by-question breakdown of which model answered better
+- Thematic analysis: which model better understood the themes of chance, Character, and transformation?
+- Overall winner and detailed reasoning
+;;
+/multiline
+/save ${comparison_report}
+/filebank4 ${comparison_report}
+
+# ============================================
+# Generate Final Scoring Table
+# ============================================
+/multiline
+Based on the evaluation in {filebank4}, create a final scoring table:
+
+| Category              | ${model1} Score | ${model2} Score | Winner   |
+|-----------------------|----------------|----------------|----------|
+| Textual Accuracy      |                |                |          |
+| Depth of Analysis     |                |                |          |
+| Evidence Use          |                |                |          |
+| Clarity & Organization|                |                |          |
+| Completeness          |                |                |          |
+| **TOTAL**             |                |                |          |
+
+Include:
+1. The final scores from your evaluation
+2. Clear indication of which model won each category
+3. Overall winner and margin of victory
+4. Brief summary of key factors that determined the outcome
+;;
+/multiline
+/save ${final_scores}
+/filebank5 ${final_scores}
+
+
+/echo "Chapter 1 three-question analysis complete! Results saved in ${output_dir}/"

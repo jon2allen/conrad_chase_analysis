@@ -1,0 +1,38 @@
+Here’s the scoring table based on the evaluation:
+
+| **Category**            | **gemma4_llamacpp_1 Score** | **qwen3_llamacpp_1 Score** | **Winner**       |
+|-------------------------|----------------------------|----------------------------|------------------|
+| **Textual Accuracy**    | 10                         | 9                          | gemma4_llamacpp_1|
+| **Constraint Adherence**| 10                         | 9                          | gemma4_llamacpp_1|
+| **Depth of Analysis**   | 10                         | 8                          | gemma4_llamacpp_1|
+| **Evidence Use**        | 10                         | 8                          | gemma4_llamacpp_1|
+| **Clarity & Organization** | 10                      | 9                          | gemma4_llamacpp_1|
+| **TOTAL**               | **50**                     | **43**                     | **gemma4_llamacpp_1** |
+
+---
+
+### **Key Outcomes:**
+1. **Overall Winner:** **gemma4_llamacpp_1** (50/50 vs. 43/50).
+2. **Margin of Victory:** **7 points** (14% difference).
+3. **Category Winners:** gemma4_llamacpp_1 swept all categories.
+
+---
+
+### **Summary of Key Factors:**
+1. **Precision in Attribution:**
+   - gemma4 avoided misattributions (e.g., "indomitable spirit" in Q1) and frame narrative confusion (e.g., distinguishing Marlow vs. narrator in Q3).
+   - qwen3 struggled with minor but critical errors (e.g., overstating Powell’s "contempt" in Q2).
+
+2. **Depth of Analysis:**
+   - gemma4 provided richer insights (e.g., linking Powell’s aloofness to disillusionment in Q1, connecting "peace of the sea" to Marlow’s philosophy in Q3).
+   - qwen3’s analysis was strong but occasionally superficial or repetitive.
+
+3. **Evidence Use:**
+   - gemma4’s quotes were exact and perfectly aligned with arguments.
+   - qwen3 misapplied one quote in Q1 and initially misattributed a key phrase in Q3.
+
+4. **Clarity & Organization:**
+   - gemma4’s responses were concise, logically structured, and free of redundancy.
+   - qwen3’s answers were clear but slightly less polished (e.g., rechecking quotes in Q3).
+
+**Conclusion:** gemma4_llamacpp_1’s **error-free execution**, **nuanced analysis**, and **strict adherence to constraints** secured its decisive victory. qwen3_llamacpp_1 performed well but was penalized for minor inaccuracies and less depth in critical areas.

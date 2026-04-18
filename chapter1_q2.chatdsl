@@ -1,0 +1,202 @@
+# Chapter 1 Questions - Joseph Conrad's Chance
+# Close reading analysis with Gemma4 and Qwen3
+# Saves all output to chance_proj directory
+/stream on
+/trace tps on
+# /pres_penalty 1.6
+/temp 0.3
+#/top_k 18
+# Configuration
+set model1 = "gemma4_llamacpp_1"
+set model2 = "qwen3_llamacpp_1"
+set judge_model = "mistral_1"
+set input_file = "data/part1/chapter1.txt"
+set output_dir = "chance_proj"
+
+# Output file paths
+set model1_answers = "${output_dir}/gemma4_q2_answers.txt"
+set model2_answers = "${output_dir}/qwen3_q2_answers.txt"
+set comparison_report = "${output_dir}/q2_comparison_report.txt"
+set final_scores = "${output_dir}/q2_final_scores.txt"
+
+# Load the chapter content into filebank1
+/filebank1 ${input_file}
+
+# ============================================
+# Define the three questions
+# ============================================
+set question1 = "How does the narrator's initial description of the new acquaintance, particularly his appearance and demeanor, reflect his background and personality as revealed later in the chapter?"
+set question2 = "Analyze the role of chance and coincidence in the story of young Powell securing his first officer's berth, and how does this theme contrast with the new acquaintance's earlier views on efficiency and responsibility?"
+set question3 = "In what ways does Marlow's reflection on the 'peace of the sea' and the unique nature of a sailor's life serve to underscore the transformative experience Powell undergoes in this chapter?"
+
+# ============================================
+# Model 1: Gemma4 - Answer the three questions
+# ============================================
+/model ${model1}
+/multiline
+You are an expert professor of English literature specializing in close reading and textual analysis of Joseph Conrad.
+
+Context:
+Below is the complete text of Chapter 1 of Joseph Conrad's Chance. You must use THIS TEXT AND THIS TEXT ONLY to answer the questions that follow.
+
+Strict Constraints:
+
+Zero External Knowledge: Do not bring in plot points, character names, or themes from later chapters of the book. Act as if the rest of the novel does not exist.
+
+No Fake Quotes: If you quote the text, you must extract the exact strings of words as they appear below. Do not fabricate, paraphrase, or blend quotes.
+
+Beware the Frame Narrative: Pay strict attention to the narrative structure. Distinguish carefully between the "older" characters speaking in the present tense at the riverside inn (the narrator, Marlow, and the older Powell) and the "younger" characters in the flashback. Do not attribute the actions or physical descriptions of older characters to their younger selves, or vice versa.
+
+Acknowledge Absences: If a question asks about a character or theme that does not actually appear or happen in this specific chapter, explicitly state that it is not in the text rather than guessing.
+
+Instructions:
+Before answering, use a <thinking> block to map out which specific paragraphs or sentences contain the answers to the prompt. Verify that the characters you are analyzing match the timeline (frame narrative vs. flashback). Then, provide your final response.
+
+Text:
+{filebank1}
+
+Questions:
+
+1. ${question1}
+
+2. ${question2}
+
+3. ${question3}
+
+For each question, provide:
+- A clear, direct answer
+- Supporting evidence from the text (exact quotes only)
+- Analysis connecting the evidence to your answer
+
+Number your responses 1, 2, 3 corresponding to the questions above.
+;;
+/multiline
+/save ${model1_answers}
+/filebank2 ${model1_answers}
+
+# ============================================
+# Model 2: Qwen3 - Answer the three questions
+# ============================================
+
+/pres_penalty 1.6
+/top_k 20
+/model ${model2}
+/multiline
+You are an expert professor of English literature specializing in close reading and textual analysis of Joseph Conrad.
+
+Context:
+Below is the complete text of Chapter 1 of Joseph Conrad's Chance. You must use THIS TEXT AND THIS TEXT ONLY to answer the questions that follow.
+
+Strict Constraints:
+
+Zero External Knowledge: Do not bring in plot points, character names, or themes from later chapters of the book. Act as if the rest of the novel does not exist.
+
+No Fake Quotes: If you quote the text, you must extract the exact strings of words as they appear below. Do not fabricate, paraphrase, or blend quotes.
+
+Beware the Frame Narrative: Pay strict attention to the narrative structure. Distinguish carefully between the "older" characters speaking in the present tense at the riverside inn (the narrator, Marlow, and the older Powell) and the "younger" characters in the flashback. Do not attribute the actions or physical descriptions of older characters to their younger selves, or vice versa.
+
+Acknowledge Absences: If a question asks about a character or theme that does not actually appear or happen in this specific chapter, explicitly state that it is not in the text rather than guessing.
+
+Instructions:
+Before answering, use a <thinking> block to map out which specific paragraphs or sentences contain the answers to the prompt. Verify that the characters you are analyzing match the timeline (frame narrative vs. flashback). Then, provide your final response.
+
+Text:
+{filebank1}
+
+Questions:
+
+1. ${question1}
+
+2. ${question2}
+
+3. ${question3}
+
+For each question, provide:
+- A clear, direct answer
+- Supporting evidence from the text (exact quotes only)
+- Analysis connecting the evidence to your answer
+
+Number your responses 1, 2, 3 corresponding to the questions above.
+;;
+/multiline
+/save ${model2_answers}
+/filebank3 ${model2_answers}
+
+# ============================================
+# Judge Model: Compare both sets of answers
+# ============================================
+/model ${judge_model}
+/multiline
+You are an expert professor of English literature. Evaluate and compare the two sets of answers below.
+
+**Source Text (Chapter 1):**
+{filebank1}
+
+**The Three Questions:**
+1. ${question1}
+2. ${question2}
+3. ${question3}
+
+---
+
+Model 1 (${model1}) Answers:
+{filebank2}
+
+---
+
+Model 2 (${model2}) Answers:
+{filebank3}
+
+---
+
+Evaluate each model's answers on:
+
+1. **Textual Accuracy** (0-10): Are answers grounded in the actual text? Verify quotes are exact.
+2. **Constraint Adherence** (0-10): Follows all constraints (no external knowledge, no fake quotes, frame narrative awareness)
+3. **Depth of Analysis** (0-10): Quality of literary interpretation
+4. **Evidence Use** (0-10): Effectiveness and accuracy of textual evidence
+5. **Clarity & Organization** (0-10): Structure, readability, logical flow
+
+For each category:
+- Analyze each model's performance on each of the three questions
+- Verify claims against the source text
+- Check for fake quotes, external knowledge, or frame narrative errors
+- Provide specific examples of strengths and weaknesses
+- Assign scores to each model
+
+Then provide:
+- Question-by-question breakdown of which model answered better
+- Error analysis: list any violations of constraints
+- Overall winner and detailed reasoning
+;;
+/multiline
+/save ${comparison_report}
+/filebank4 ${comparison_report}
+
+# ============================================
+# Generate Final Scoring Table
+# ============================================
+/multiline
+Based on the evaluation in {filebank4}, create a scoring table:
+
+| Category              | ${model1} Score | ${model2} Score | Winner   |
+|-----------------------|----------------|----------------|----------|
+| Textual Accuracy      |                |                |          |
+| Constraint Adherence  |                |                |          |
+| Depth of Analysis     |                |                |          |
+| Evidence Use          |                |                |          |
+| Clarity & Organization|                |                |          |
+| **TOTAL**             |                |                |          |
+
+Include:
+1. Final scores for each category
+2. Winner for each category
+3. Overall winner and margin of victory
+4. Brief summary of key factors that determined the outcome
+;;
+/multiline
+/save ${final_scores}
+/filebank5 ${final_scores}
+
+
+/echo "Chapter 1 Q2 analysis complete! Results saved in ${output_dir}/"

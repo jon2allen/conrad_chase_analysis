@@ -1,0 +1,141 @@
+# Chapter 1 Analysis Script
+# Compares Gemma4 and Qwen3 responses about data/part1/chapter1.txt
+# Saves all output to chance_proj directory
+
+# Configuration
+set model1 = "gemma4_llamacpp_1"
+set model2 = "qwen3_llamacpp_1"
+set judge_model = "mistral_1"
+set input_file = "data/part1/chapter1.txt"
+set output_dir = "chance_proj"
+
+# Output file paths
+set model1_summaries = "${output_dir}/gemma4_chapter1_analysis.txt"
+set model2_summaries = "${output_dir}/qwen3_chapter1_analysis.txt"
+set comparison_report = "${output_dir}/comparison_report.txt"
+set final_scores = "${output_dir}/final_scores.txt"
+
+# Load the chapter content into filebank for reference
+/filebank1 ${input_file}
+
+# ============================================
+# Model 1: Gemma4 - Analyze Chapter 1
+# ============================================
+/model ${model1}
+/multiline
+Based on the following text from Chapter 1:
+---
+{filebank1}
+---
+
+Please provide a comprehensive analysis of this chapter with the following:
+
+1. **Summary** (1 paragraph): Brief overview of what happens in this chapter
+2. **Main Characters** Introduced: List and briefly describe each character
+3. **Key Themes**: Identify 2-3 major themes introduced
+4. **Literary Devices**: Note any significant literary techniques (metaphor, foreshadowing, etc.)
+5. **Tone and Mood**: Describe the overall atmosphere
+6. **Significant Quotations**: 2-3 important quotes with brief analysis
+
+Format your response clearly with numbered sections.
+;;
+/multiline
+/save ${model1_summaries}
+/filebank2 ${model1_summaries}
+
+# ============================================
+# Model 2: Qwen3 - Analyze Chapter 1
+# ============================================
+/model ${model2}
+/multiline
+Based on the following text from Chapter 1:
+---
+{filebank1}
+---
+
+Please provide a comprehensive analysis of this chapter with the following:
+
+1. **Summary** (1 paragraph): Brief overview of what happens in this chapter
+2. **Main Characters** Introduced: List and briefly describe each character
+3. **Key Themes**: Identify 2-3 major themes introduced
+4. **Literary Devices**: Note any significant literary techniques (metaphor, foreshadowing, etc.)
+5. **Tone and Mood**: Describe the overall atmosphere
+6. **Significant Quotations**: 2-3 important quotes with brief analysis
+
+Format your response clearly with numbered sections.
+;;
+/multiline
+/save ${model2_summaries}
+/filebank3 ${model2_summaries}
+
+# ============================================
+# Judge Model: Compare both analyses
+# ============================================
+/model ${judge_model}
+/multiline
+Please evaluate and compare the two literary analyses of Chapter 1 below.
+
+**Source Text (Chapter 1):**
+---
+{filebank1}
+---
+
+Model 1 (${model1}) Analysis:
+---
+{filebank2}
+---
+
+Model 2 (${model2}) Analysis:
+---
+{filebank3}
+---
+
+Evaluate each analysis on:
+
+1. **Accuracy** (0-10): Correctness of literary analysis (characters, themes, quotes) - verify against source text above
+2. **Depth of Insight** (0-10): Quality and depth of literary interpretation
+3. **Completeness** (0-10): All requested sections addressed
+4. **Clarity** (0-10): Readability and organization
+5. **Originality** (0-10): Unique perspectives or insights
+
+For each category:
+- Provide specific examples from each analysis
+- Compare strengths and weaknesses
+- Verify claims against the source text
+- Assign scores to each model
+
+Then provide a final verdict:
+- Which model provided the better literary analysis?
+- What specific insights did the winning model capture that the other missed?
+- Overall recommendation
+;;
+/multiline
+/save ${comparison_report}
+/filebank4 ${comparison_report}
+
+# ============================================
+# Generate Final Scoring Table
+# ============================================
+/multiline
+Based on the comparison in {filebank4}, create a scoring table:
+
+| Category           | ${model1} Score | ${model2} Score | Winner   |
+|--------------------|----------------|----------------|----------|
+| Accuracy           |                |                |          |
+| Depth of Insight   |                |                |          |
+| Completeness       |                |                |          |
+| Clarity            |                |                |          |
+| Originality        |                |                |          |
+| **TOTAL**          |                |                |          |
+
+Include:
+1. Final scores for each category
+2. Winner for each category
+3. Overall winner and margin
+4. Brief summary of key factors that determined the outcome
+;;
+/multiline
+/save ${final_scores}
+/filebank5 ${final_scores}
+
+/echo "Chapter 1 analysis complete! Results saved in ${output_dir}/"

@@ -1,0 +1,61 @@
+Here’s a **direct, unhedged, text-verified** verdict based on your comparison and the source text:
+
+---
+
+### **1. Overall Ranking (Best to Worst)**
+1. **Google Pro** (clear winner)
+2. **Qwen3** (close second, but fatally flawed in Q3)
+3. **Gemma4** (third, same flaw as Qwen3 but weaker evidence elsewhere)
+
+---
+
+### **2. Best Answer for Each Question**
+#### **Q1: Powell’s first appearance in Chapter 1**
+**Winner: Qwen3**
+- **Why?**
+  - **Exceeds Google Pro in evidence quality** by quoting the **doorkeeper’s interaction** (omitted by Google Pro and Gemma4):
+    > *"Got through all right, sir?" asked the doorkeeper in a "timid whisper."*
+    - This detail (from the source text) reinforces Powell’s **dignified loneliness** and **professional sharpness**—the doorkeeper’s deference highlights Powell’s authority.
+  - **Google Pro** misses this, focusing instead on **broader strokes** (e.g., "white and inhospitable like a snow bank").
+  - **Gemma4** omits it entirely.
+
+#### **Q2: Powell’s "chance" vs. his belief in efficiency**
+**Winner: Google Pro**
+- **Why?**
+  - **Only Google Pro quotes Powell’s later reflection on chance**:
+    > *"Queer man. As if it made any difference."*
+    - This line (from the source text) **proves Powell’s disillusionment** with his earlier faith in efficiency. Google Pro ties it to **dramatic irony**, showing how Powell’s **self-deception collapses**.
+  - **Qwen3 and Gemma4** both **omit this quote**, weakening their analysis.
+
+#### **Q3: Powell’s transformation (anxiety → "peace of the sea")**
+**Winner: Google Pro**
+- **Why?**
+  - **Only Google Pro correctly attributes the "peace of the sea" to Powell** (not Marlow):
+    > *"I should call it the peace of the sea," said Mr. Charles Powell in an earnest tone...*
+    - **Qwen3 and Gemma4 both misattribute it to Marlow**, a **critical error** that undermines their analysis of Powell’s **psychological shift**.
+  - **Google Pro also quotes Marlow’s validation**:
+    > *"A sailor finds a deep feeling of security in the exercise of his calling."*
+    - This (from the source text) **proves Marlow’s role as a witness to Powell’s transformation**, not the speaker of the phrase.
+
+---
+
+### **3. Where Qwen3 Exceeded Google Pro (With Proof)**
+**Dimension: Evidence Quality (Q1 only)**
+- **How?**
+  - **Qwen3 includes the doorkeeper’s line** (*"Got through all right, sir?"*), which Google Pro omits.
+  - **Proof from source text**:
+    > *"The old doorkeeper fussed out of the cloak-room with my hat... 'Got through all right, sir?' he asked in a sort of timid whisper."*
+  - **Why it matters**: The doorkeeper’s **deference** (timid whisper, half-crown tip) **reinforces Powell’s dignity and professionalism**, a key theme in Q1.
+
+---
+
+### **4. Final Conclusion: Do Either Models Surpass Google Pro?**
+**No. Both are still catching up.**
+- **Google Pro’s superiority is decisive**:
+  - **No misattributions** (unlike Qwen3/Gemma4 in Q3).
+  - **Deepest literary insight** (e.g., dramatic irony in Q2, psychological transformation in Q3).
+  - **Strongest constraint adherence** (zero external knowledge, no fake quotes).
+- **Qwen3’s edge in Q1 evidence is narrow and overshadowed by its Q3 error.**
+- **Gemma4 is the weakest** (same Q3 error + omissions in Q2).
+
+**Bottom line**: Google Pro remains the **gold standard** for this task. Qwen3 and Gemma4 **fail on accuracy** (Q3 misattribution) and **depth** (Q2 omissions), despite Qwen3’s **minor improvement in Q1 evidence**. Neither surpasses Google Pro.

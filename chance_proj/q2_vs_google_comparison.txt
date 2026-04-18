@@ -1,0 +1,207 @@
+### **Evaluation of Gemma4 and Qwen3 Against Google Pro**
+
+---
+
+## **1. Textual Accuracy**
+**Definition:** Are answers grounded strictly in Chapter 1? Are quotes exact and properly contextualized?
+
+### **Google Pro**
+- **Strengths:**
+  - Uses **exact quotes** from the text with **precise attribution** (e.g., "white and inhospitable like a snow bank").
+  - **No external knowledge**—strictly adheres to Chapter 1.
+  - **Frame narrative awareness:** Distinguishes between older Powell (narrator at the inn) and young Powell (flashback).
+  - **Contextual accuracy:** Correctly interprets Powell’s "overweening pride" vs. "profound abasement."
+
+- **Weaknesses:**
+  - **Minor omission:** Does not explicitly quote Marlow’s "strictly professional feeling" in Q3, though it is implied in the analysis.
+
+### **Gemma4**
+- **Strengths:**
+  - **Exact quotes** (e.g., "red tint of his clear-cut face," "universal inefficiency of the shore gang").
+  - **No external knowledge**—strictly Chapter 1.
+  - **Frame narrative awareness:** Correctly distinguishes between older and younger Powell.
+
+- **Weaknesses:**
+  - **Misattribution in Q3:** Attributes "peace of the sea" to Marlow, but **Powell says it, not Marlow** (textual inaccuracy).
+  - **Overgeneralization in Q2:** Claims Powell "accepts the chance aspect" but does not **explicitly quote** his later reflection on it (e.g., "Queer man. As if it made any difference.").
+  - **Minor omission:** Does not quote the **doorkeeper’s role** in Q1 (e.g., "Got through all right, sir?").
+
+**Assessment:** **Inferior to Google Pro** (due to misattribution in Q3 and minor omissions).
+
+### **Qwen3**
+- **Strengths:**
+  - **Exact quotes** (e.g., "white and inhospitable like a snow bank," "my name happens to be Powell too").
+  - **No external knowledge**—strictly Chapter 1.
+  - **Frame narrative awareness:** Correctly distinguishes between Narrator, Marlow, and Powell.
+
+- **Weaknesses:**
+  - **Misattribution in Q3:** Like Gemma4, incorrectly attributes "peace of the sea" to Marlow (Powell says it).
+  - **Over-cautious in Q3:** Spends too much time **clarifying attribution** rather than analyzing transformation.
+  - **Minor omission:** Does not quote **Powell’s "Queer man"** reflection in Q2 (unlike Google Pro).
+
+**Assessment:** **Inferior to Google Pro** (same misattribution as Gemma4, but better quote accuracy in Q1/Q2).
+
+---
+
+## **2. Constraint Adherence**
+**Definition:** Zero external knowledge? No fake quotes? Frame narrative awareness?
+
+### **Google Pro**
+✅ **Perfect adherence:**
+- **Zero external knowledge** (no references to later chapters).
+- **No fake quotes** (all quotes are exact).
+- **Frame narrative awareness** (distinguishes older/younger Powell, Narrator/Marlow).
+
+### **Gemma4**
+✅ **Mostly adheres, but one critical failure:**
+- **Zero external knowledge:** ✅
+- **No fake quotes:** ✅
+- **Frame narrative awareness:** ✅
+- **Failure:** **Misattributes "peace of the sea" to Marlow** (textual error).
+
+**Assessment:** **Inferior to Google Pro** (one major constraint violation).
+
+### **Qwen3**
+✅ **Mostly adheres, but one critical failure:**
+- **Zero external knowledge:** ✅
+- **No fake quotes:** ✅
+- **Frame narrative awareness:** ✅
+- **Failure:** **Same misattribution as Gemma4** ("peace of the sea" to Marlow).
+
+**Assessment:** **Inferior to Google Pro** (same constraint violation as Gemma4).
+
+---
+
+## **3. Depth of Insight**
+**Definition:** Quality of literary interpretation—does the analysis go beyond surface-level summary?
+
+### **Google Pro**
+- **Strengths:**
+  - **Q1:** Connects **dignified loneliness** to **professional sharpness** and **disillusionment**.
+  - **Q2:** Highlights **dramatic irony** (Powell’s efficiency beliefs vs. chance-driven success).
+  - **Q3:** Explains **psychological transformation** (anxiety → "peace of the sea") and **Marlow’s validation** of the sea’s simplicity.
+
+- **Weaknesses:**
+  - **Q3:** Could **explicitly quote Marlow’s "strictly professional feeling"** for stronger evidence.
+
+### **Gemma4**
+- **Strengths:**
+  - **Q1:** Good connection between **initial description** and **later demeanor**.
+  - **Q2:** Strong on **contradiction** (efficiency vs. chance).
+  - **Q3:** Explains **transformation** well but **misattributes key quote**.
+
+- **Weaknesses:**
+  - **Q3:** **Misattribution weakens analysis** (Marlow never says "peace of the sea").
+  - **Q2:** **Underdeveloped**—does not quote Powell’s later reflection ("Queer man").
+
+**Assessment:** **Inferior to Google Pro** (misattribution in Q3 hurts depth).
+
+### **Qwen3**
+- **Strengths:**
+  - **Q1:** **Strongest on textual evidence** (quotes doorkeeper interaction).
+  - **Q2:** **Clearest on contradiction** (efficiency vs. chance).
+  - **Q3:** **Acknowledges misattribution** (better than Gemma4).
+
+- **Weaknesses:**
+  - **Q3:** **Overly cautious**—spends too much time on attribution rather than analysis.
+  - **Q2:** **Misses Powell’s "Queer man" reflection** (unlike Google Pro).
+
+**Assessment:** **Equal to Google Pro in Q1/Q2, Inferior in Q3** (due to over-caution).
+
+---
+
+## **4. Evidence Quality**
+**Definition:** Are quotes exact, properly attributed, and used effectively?
+
+### **Google Pro**
+✅ **Excellent:**
+- **Exact quotes** (e.g., "white and inhospitable like a snow bank").
+- **Proper attribution** (Narrator, Marlow, Powell).
+- **Effective use** (quotes support analysis, not just summary).
+
+### **Gemma4**
+✅ **Good, but one major error:**
+- **Exact quotes:** ✅
+- **Proper attribution:** ❌ **Misattributes "peace of the sea" to Marlow.**
+- **Effective use:** ✅ (quotes support analysis).
+
+**Assessment:** **Inferior to Google Pro** (misattribution).
+
+### **Qwen3**
+✅ **Good, but minor omissions:**
+- **Exact quotes:** ✅
+- **Proper attribution:** ❌ **Same misattribution as Gemma4.**
+- **Effective use:** ✅ (quotes support analysis).
+- **Omission:** **Misses Powell’s "Queer man" reflection** (unlike Google Pro).
+
+**Assessment:** **Inferior to Google Pro** (same misattribution, minor omissions).
+
+---
+
+## **5. Completeness**
+**Definition:** Are all three questions fully addressed?
+
+### **Google Pro**
+✅ **Fully complete:**
+- **Q1:** Covers **appearance, demeanor, background, transformation**.
+- **Q2:** Covers **chance, coincidence, contrast with efficiency**.
+- **Q3:** Covers **Marlow’s reflection, Powell’s transformation**.
+
+### **Gemma4**
+✅ **Mostly complete, but minor gaps:**
+- **Q1:** ✅
+- **Q2:** ✅ (but misses Powell’s later reflection).
+- **Q3:** ❌ **Misattribution weakens completeness.**
+
+**Assessment:** **Inferior to Google Pro** (Q3 incomplete due to error).
+
+### **Qwen3**
+✅ **Mostly complete, but minor gaps:**
+- **Q1:** ✅
+- **Q2:** ✅ (but misses Powell’s later reflection).
+- **Q3:** ❌ **Over-cautiousness weakens completeness.**
+
+**Assessment:** **Inferior to Google Pro** (Q2/Q3 incomplete).
+
+---
+
+## **Summary Table**
+
+| Model  | Textual Accuracy vs Google | Constraint Adherence vs Google | Depth vs Google | Evidence vs Google | Completeness vs Google | Overall vs Google |
+|--------|---------------------------|-------------------------------|----------------|-------------------|----------------------|------------------|
+| Gemma4 | Inferior (misattribution)  | Inferior (misattribution)      | Inferior       | Inferior          | Inferior             | Inferior         |
+| Qwen3  | Inferior (misattribution)  | Inferior (misattribution)      | Equal (Q1/Q2), Inferior (Q3) | Inferior | Inferior | Inferior |
+
+---
+
+## **Final Answers**
+
+### **1. Which model comes closest to matching Google Pro’s quality?**
+**Qwen3** comes closest, but **both fall short** due to the same misattribution error in Q3.
+
+### **2. Does either model exceed Google Pro in any dimension?**
+- **Qwen3 exceeds in Q1 (Evidence Quality):** Provides **more quotes** (e.g., doorkeeper interaction) than Google Pro.
+- **Neither exceeds in depth or constraint adherence.**
+
+### **3. Overall: Is either model superior to Google Pro, or are both inferior?**
+**Both are inferior to Google Pro.**
+- **Gemma4** has **one major error (misattribution)** and **minor omissions**.
+- **Qwen3** has the **same major error** but **stronger evidence in Q1**.
+
+### **4. Recommendations for Improvement**
+#### **Gemma4:**
+- **Fix misattribution in Q3:** Powell (not Marlow) says "peace of the sea."
+- **Add Powell’s later reflection in Q2:** Quote "Queer man. As if it made any difference."
+- **Include doorkeeper interaction in Q1** for stronger evidence.
+
+#### **Qwen3:**
+- **Fix misattribution in Q3** (same as Gemma4).
+- **Streamline Q3 analysis:** Less focus on attribution, more on **transformation**.
+- **Add Powell’s "Queer man" reflection in Q2** for completeness.
+
+---
+
+## **Conclusion**
+- **Google Pro remains the gold standard**—**no misattributions, strongest depth, best constraint adherence.**
+- **Qwen3 is slightly better than Gemma4** (stronger Q1 evidence) but **both make the same critical error in Q3.**
+- **Neither model exceeds Google Pro overall**, but **Qwen3’s Q1 is an improvement** in evidence quality.
